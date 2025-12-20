@@ -1,0 +1,91 @@
+<?php
+
+
+    
+// Si existe txtID lo asignamos, de lo contrario queda vacio (Operador ternario)
+$txtID=(isset($_POST['txtID']))?$_POST['txtID']:""; 
+$txtNombre=(isset($_POST['txtNombre']))?$_POST['txtNombre']:"";
+$txtApellidoP=(isset($_POST['txtApellidoP']))?$_POST['txtApellidoP']:"";
+$txtApellidoM=(isset($_POST['txtApellidoM']))?$_POST['txtApellidoM']:"";
+$txtCorreo=(isset($_POST['txtCorreo']))?$_POST['txtCorreo']:"";
+$txtFoto=(isset($_POST['txtFoto']))?$_POST['txtFoto']:"";
+
+// Verifica si se ha enviado una acción (botón presionado) a través del método POST. Si existe, la asigna a $accion; de lo contrario, $accion queda vacía.
+$accion=(isset($_POST['action']))?$_POST['action']:"";
+
+switch($accion){
+    case "btnAgregar":
+        echo $txtID;
+
+        echo "Presionaste btnAgregar";
+    break;
+
+    case "btnModificar":
+        echo $txtModificar;
+        echo "Presionaste btnModificar";
+    break;
+
+    case "btnEliminar":
+        echo $txtEliminar;
+        echo "Presionaste btnEliminar";
+
+    break;
+
+    case "btnCancelar":
+        echo $txtCancelar;
+        echo "Precionaste btnCancelar";
+    break;
+
+    
+
+}
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CRUD PHP Y MYSQL </title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" ></script>
+
+</head>
+<body>
+    <div class="container">
+        <form action="" method="post" enctype="multipart/form-data"> 
+            <!-- Creamos 6 plantillas de label,input y salto de línea -->
+            <!-- (label{lbl$:}+input[name="txt$" placeholder="" id"txt$ require]+br)*6 -->
+            <label for="">ID:</label>
+            <input type="text" name="txtID" value="<?php echo $txtID; ?>" placeholder="" id="txt1" require="">
+            <br>
+
+            <label for="">Nombre(s):</label>
+            <input type="text" name="txtNombre" value="<?php echo $txtNombre; ?>" placeholder="" id="txt2" require="">
+            <br>
+
+            <label for="">Apellido Paterno:</label>
+            <input type="text" name="txtApellidoP" value="<?php echo $txtApellidoP; ?>" placeholder="" id="txt3" require="">
+            <br>
+
+            <label for="">Apellido Materno:</label>
+            <input type="text" name="txtApellidoM" value="<?php echo $txtApellidoM; ?>" placeholder="" id="txt4" require="">
+            <br>
+
+            <label for="">Correo:</label>
+            <input type="email" name="txtCorreo" value="<?php echo $txtCorreo; ?>" placeholder="" id="txt5" require="">
+            <br>
+
+            <label for="">Foto:</label>
+            <input type="text" name="txtFoto" value="<?php echo $txtFoto; ?>" placeholder="" id="txt6" require="">
+            <br>
+            
+            <button value="btnAgregar" type="submit" name="action">Agregar</button>
+            <button value="btnModificar" type="submit" name="action">Modificar</button>
+            <button value="btnEliminar" type="submit" name="action">Eliminar</button>
+            <button value="btnCancelar" type="submit" name="action">Cancelar</button>
+        </form>
+    </div>
+    
+</body>
+</html>
