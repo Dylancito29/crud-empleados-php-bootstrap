@@ -13,8 +13,30 @@ $txtFoto=(isset($_POST['txtFoto']))?$_POST['txtFoto']:"";
 // Verifica si se ha enviado una acción (botón presionado) a través del método POST. Si existe, la asigna a $accion; de lo contrario, $accion queda vacía.
 $accion=(isset($_POST['action']))?$_POST['action']:"";
 
+include("../conexion/conexion.php");
+
+
 switch($accion){
     case "btnAgregar":
+            //$pdo es la variable que contiene la conexión a la base de datos
+            // Prepara la consulta SQL para insertar los datos (Nombre, Apellidos, Correo, Foto) en la tabla 'empleados'
+            $sentencisaSQL=$pdo->prepare("INSERT INTO empleados(Nombre,ApellidoP,ApellidoM,Correo,Foto) 
+            VALUES (:Nombre, :ApellidoP, :ApellidoM, :Correo, :Foto)");
+
+            // bindParam: Vincula un parámetro de la consulta SQL con una variable PHP.
+            // Vincula los parámetros de la consulta SQL con las variables PHP correspondientes
+            $sentencisaSQL->bindParam(':Nombre',$txtNombre);
+            $sentencisaSQL->bindParam(':ApellidoP',$txtApellidoP);
+            $sentencisaSQL->bindParam(':ApellidoM',$txtApellidoM);
+            $sentencisaSQL->bindParam(':Correo',$txtCorreo);
+            $sentencisaSQL->bindParam(':Foto',$txtFoto);
+
+            // Ejecuta la consulta SQL preparada
+            $sentencisaSQL->execute();
+
+
+
+
         echo $txtID;
 
         echo "Presionaste btnAgregar";
