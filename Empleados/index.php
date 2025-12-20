@@ -20,19 +20,19 @@ switch($accion){
     case "btnAgregar":
             //$pdo es la variable que contiene la conexión a la base de datos
             // Prepara la consulta SQL para insertar los datos (Nombre, Apellidos, Correo, Foto) en la tabla 'empleados'
-            $sentencisaSQL=$pdo->prepare("INSERT INTO empleados(Nombre,ApellidoP,ApellidoM,Correo,Foto) 
+            $sentenciaSQL=$pdo->prepare("INSERT INTO empleados(Nombre,ApellidoP,ApellidoM,Correo,Foto) 
             VALUES (:Nombre, :ApellidoP, :ApellidoM, :Correo, :Foto)");
 
             // bindParam: Vincula un parámetro de la consulta SQL con una variable PHP.
             // Vincula los parámetros de la consulta SQL con las variables PHP correspondientes
-            $sentencisaSQL->bindParam(':Nombre',$txtNombre);
-            $sentencisaSQL->bindParam(':ApellidoP',$txtApellidoP);
-            $sentencisaSQL->bindParam(':ApellidoM',$txtApellidoM);
-            $sentencisaSQL->bindParam(':Correo',$txtCorreo);
-            $sentencisaSQL->bindParam(':Foto',$txtFoto);
+            $sentenciaSQL->bindParam(':Nombre',$txtNombre);
+            $sentenciaSQL->bindParam(':ApellidoP',$txtApellidoP);
+            $sentenciaSQL->bindParam(':ApellidoM',$txtApellidoM);
+            $sentenciaSQL->bindParam(':Correo',$txtCorreo);
+            $sentenciaSQL->bindParam(':Foto',$txtFoto);
 
             // Ejecuta la consulta SQL preparada
-            $sentencisaSQL->execute();
+            $sentenciaSQL->execute();
 
 
 
@@ -61,6 +61,15 @@ switch($accion){
     
 
 }
+
+// Prepara la consulta SQL para seleccionar todos los registros de la tabla empleados
+$sentenciaSQL = $pdo->prepare("SELECT * FROM empleados WHERE 1");
+// Ejecuta la consulta
+$sentenciaSQL->execute();
+// Almacena el resultado de la consulta (todos los empleados) en una variable tipo array
+$listaEmpleados= $sentenciaSQL->fetchAll(PDO::FETCH_ASSOC);
+
+print_r($listaEmpleados); #Muestra el contenido del array de empleados en formato legible para depuración
 
 ?>
 <!DOCTYPE html>
