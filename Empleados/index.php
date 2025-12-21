@@ -43,6 +43,34 @@ switch($accion){
     break;
 
     case "btnModificar":
+            //$pdo es la variable que contiene la conexión a la base de datos
+            // Prepara la consulta SQL para insertar los datos (Nombre, Apellidos, Correo, Foto) en la tabla 'empleados'
+            $sentenciaSQL=$pdo->prepare("UPDATE  empleados SET 
+            Nombre=:Nombre,
+            ApellidoP=:ApellidoP,
+            ApellidoM=:ApellidoM,
+            Correo=:Correo,
+            Foto=:Foto WHERE ID=:ID");
+
+
+           
+
+            // bindParam: Vincula un parámetro de la consulta SQL con una variable PHP.
+            // Vincula los parámetros de la consulta SQL con las variables PHP correspondientes
+            $sentenciaSQL->bindParam(':Nombre',$txtNombre);
+            $sentenciaSQL->bindParam(':ApellidoP',$txtApellidoP);
+            $sentenciaSQL->bindParam(':ApellidoM',$txtApellidoM);
+            $sentenciaSQL->bindParam(':Correo',$txtCorreo);
+            $sentenciaSQL->bindParam(':Foto',$txtFoto);
+            $sentenciaSQL->bindParam(':ID',$txtID);
+
+            // Ejecuta la consulta SQL preparada
+            $sentenciaSQL->execute();
+
+            // Redirige al usuario de vuelta a la página principal (index.php) después de modificar el registro
+            // Esto es útil para evitar que el formulario se vuelva a enviar si el usuario actualiza la página         
+            header('Location: index.php');
+
         echo $txtModificar;
         echo "Presionaste btnModificar";
     break;
