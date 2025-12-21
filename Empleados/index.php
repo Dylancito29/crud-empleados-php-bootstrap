@@ -66,7 +66,12 @@ switch($accion){
 $sentenciaSQL = $pdo->prepare("SELECT * FROM empleados WHERE 1");
 // Ejecuta la consulta
 $sentenciaSQL->execute();
+
+
 // Almacena el resultado de la consulta (todos los empleados) en una variable tipo array
+// fetchAll(PDO::FETCH_ASSOC) obtiene todas las filas del conjunto de resultados como un array asociativo
+//fetchAll trae todas las filas de la consulta
+//PDO::FETCH_ASSOC hace sea un array asociativo (nombre de columna => valor)
 $listaEmpleados= $sentenciaSQL->fetchAll(PDO::FETCH_ASSOC);
 
 print_r($listaEmpleados); #Muestra el contenido del array de empleados en formato legible para depuración
@@ -116,6 +121,28 @@ print_r($listaEmpleados); #Muestra el contenido del array de empleados en format
             <button value="btnEliminar" type="submit" name="action">Eliminar</button>
             <button value="btnCancelar" type="submit" name="action">Cancelar</button>
         </form>
+    </div>
+
+    <div class="row">
+        <!-- table>thead>tr>(th)*4 -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Nombre completo</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <?php foreach($listaEmpleados as $empleado){?>
+                <tr>
+                    <td><?php echo $empleado['Foto']; ?></td>
+                    <td><?php echo $empleado['Nombre']; ?> <?php echo $empleado['ApellidoP']; ?> <?php echo $empleado['ApellidoM']; ?></td>
+                    <td><?php echo $empleado['Correo']; ?></td>
+                    <td><input type="button" value="Seleccionar" name="accion"> </td>
+                </tr>
+            <?php } ?>
+        </table>
     </div>
     
 </body>
