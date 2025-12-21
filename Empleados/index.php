@@ -8,7 +8,8 @@ $txtNombre=(isset($_POST['txtNombre']))?$_POST['txtNombre']:"";
 $txtApellidoP=(isset($_POST['txtApellidoP']))?$_POST['txtApellidoP']:"";
 $txtApellidoM=(isset($_POST['txtApellidoM']))?$_POST['txtApellidoM']:"";
 $txtCorreo=(isset($_POST['txtCorreo']))?$_POST['txtCorreo']:"";
-$txtFoto=(isset($_POST['txtFoto']))?$_POST['txtFoto']:"";
+// Para archivos se usa la superglobal $_FILES en lugar de $_POST
+$txtFoto=(isset($_FILES['txtFoto']["name"]))?$_FILES['txtFoto']["name"]:"";
 
 // Verifica si se ha enviado una acción (botón presionado) a través del método POST. Si existe, la asigna a $accion; de lo contrario, $accion queda vacía.
 $accion=(isset($_POST['action']))?$_POST['action']:"";
@@ -153,11 +154,11 @@ $listaEmpleados= $sentenciaSQL->fetchAll(PDO::FETCH_ASSOC);
             <br>
 
             <label for="">Correo:</label>
-            <input type="email" name="txtCorreo" value="<?php echo $txtCorreo; ?>" placeholder="" id="txt5" require="">
+            <input type="email" accept="image/*" name="txtCorreo" value="<?php echo $txtCorreo; ?>" placeholder="" id="txt5" require="">
             <br>
 
             <label for="">Foto:</label>
-            <input type="text" name="txtFoto" value="<?php echo $txtFoto; ?>" placeholder="" id="txt6" require="">
+            <input type="file" name="txtFoto" value="<?php echo $txtFoto; ?>" placeholder="" id="txt6" require="">
             <br>
             
             <button value="btnAgregar" type="submit" name="action">Agregar</button>
@@ -180,7 +181,7 @@ $listaEmpleados= $sentenciaSQL->fetchAll(PDO::FETCH_ASSOC);
             </thead>
             <?php foreach($listaEmpleados as $empleado){?>
                 <tr>
-                    <td><?php echo $empleado['Foto']; ?></td>
+                    <td> <img class="img-thumbnail" width="100px" src="../Imagenes/<?php echo $empleado['Foto']; ?>"></td>
                     <td><?php echo $empleado['Nombre']; ?> <?php echo $empleado['ApellidoP']; ?> <?php echo $empleado['ApellidoM']; ?></td>
                     <td><?php echo $empleado['Correo']; ?></td>
 
