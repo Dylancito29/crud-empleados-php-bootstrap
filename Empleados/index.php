@@ -139,7 +139,23 @@ print_r($listaEmpleados); #Muestra el contenido del array de empleados en format
                     <td><?php echo $empleado['Foto']; ?></td>
                     <td><?php echo $empleado['Nombre']; ?> <?php echo $empleado['ApellidoP']; ?> <?php echo $empleado['ApellidoM']; ?></td>
                     <td><?php echo $empleado['Correo']; ?></td>
-                    <td><input type="button" value="Seleccionar" name="accion"> </td>
+
+                    <td>
+                        <form action="" method="post">
+                            <!-- (input:hidden)*6 -->
+                             <input type="hidden" name="txtID" value="<?php echo $empleado['ID']; ?>">
+                             <input type="hidden" name="txtNombre" value="<?php echo $empleado['Nombre']; ?>">
+                             <input type="hidden" name="txtApellidoP" value="<?php echo $empleado['ApellidoP']; ?>">
+                             <input type="hidden" name="txtApellidoM" value="<?php echo $empleado['ApellidoM']; ?>">
+                             <input type="hidden" name="txtCorreo" value="<?php echo $empleado['Correo']; ?>">
+                             <input type="hidden" name="txtFoto" value="<?php echo $empleado['Foto']; ?>">
+
+
+                            <input type="submit" value="Seleccionar" name="accion">
+                        </form>
+
+                    </td>
+
                 </tr>
             <?php } ?>
         </table>
